@@ -88,6 +88,7 @@ export default function StaffSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [activeSection, setActiveSection] = useState<"general" | "noodles" | "toppings" | "account">("general");
 
   const [noodlePrices, setNoodlePrices] = useState<Record<string, number>>({});
   const [toppingPrices, setToppingPrices] = useState<Record<string, number>>({});
@@ -175,268 +176,327 @@ export default function StaffSettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-surface flex items-center justify-center">
-        <span className="loading loading-spinner loading-md text-primary" />
+      <div className="min-h-screen bg-[#fffbf4] flex items-center justify-center">
+        <span className="loading loading-spinner loading-md text-[#0f2e24]" />
       </div>
     );
   }
 
-  return (
-    <div className="min-h-screen bg-surface pb-32 md:pb-10">
-      {/* ── Sticky header ── */}
-      <div className="sticky top-0 z-40 bg-surface/95 silk-blur border-b border-surface-container safe-top">
-        <div className="h-14 flex items-center justify-between px-5 max-w-2xl mx-auto">
-          <h1 className="font-headline text-xl text-primary font-bold">
-            Cài đặt
-          </h1>
-          <button
-            onClick={handleSave}
-            disabled={saving || !isDirty}
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-xl font-label font-bold text-xs uppercase tracking-wider transition-all active:scale-95 ${
-              saved
-                ? "bg-emerald-500 text-white"
-                : isDirty
-                ? "lacquer-gradient text-on-primary"
-                : "bg-surface-container text-on-surface-variant cursor-not-allowed opacity-50"
-            }`}
-          >
-          {saving ? (
-            <span className="loading loading-spinner loading-xs" />
-          ) : saved ? (
-            <>
-              <span
-                className="material-symbols-outlined"
-                style={{ fontSize: 15, fontVariationSettings: "'FILL' 1" }}
-              >
-                check_circle
-              </span>
-              Đã lưu
-            </>
-          ) : (
-            <>
-              <span className="material-symbols-outlined" style={{ fontSize: 15 }}>
-                save
-              </span>
-              Lưu
-            </>
-          )}
-        </button>
+  const SECTIONS: Array<{ key: "general" | "noodles" | "toppings" | "account"; label: string; icon: string }> = [
+    { key: "general", label: "Tổng quan & Phụ thu", icon: "tune" },
+    { key: "noodles", label: "Giá các loại sợi", icon: "ramen_dining" },
+    { key: "toppings", label: "Giá topping", icon: "restaurant" },
+    { key: "account", label: "Tài khoản", icon: "manage_accounts" },
+  ];
+
+  const renderSaveButton = (fullWidth = false) => (
+    <button
+      onClick={handleSave}
+      disabled={saving || !isDirty}
+      className={`${fullWidth ? "w-full min-h-[48px] justify-center" : "min-h-[40px] px-4 py-2"} flex items-center gap-1.5 rounded-xl font-label font-bold text-xs uppercase tracking-wider transition-all active:scale-95 ${
+        saved
+          ? "bg-emerald-600 text-white"
+          : isDirty
+          ? "bg-[#b91c1c] hover:bg-[#991b1b] text-white"
+          : "bg-[#e6dcc8] text-[#5c554c] cursor-not-allowed opacity-60"
+      }`}
+    >
+      {saving ? (
+        <span className="loading loading-spinner loading-xs" />
+      ) : saved ? (
+        <>
+          <span className="material-symbols-outlined" style={{ fontSize: 16, fontVariationSettings: "'FILL' 1" }}>
+            check_circle
+          </span>
+          Đã lưu
+        </>
+      ) : (
+        <>
+          <span className="material-symbols-outlined" style={{ fontSize: 16 }}>
+            save
+          </span>
+          {fullWidth ? "Lưu thay đổi" : "Lưu"}
+        </>
+      )}
+    </button>
+  );
+
+  const generalBlocks = (
+    <div className="space-y-4">
+      {/* ── Revenue targets ── */}
+      <section className="bg-white border border-[#e6dcc8] rounded-2xl overflow-hidden shadow-sm">
+        <SectionHeader icon="flag" label="Mục tiêu doanh thu" iconColor="text-[#0f2e24]" />
+        <div className="px-5 py-4 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-[#1a1816]">Mục tiêu ngày</p>
+              <p className="text-xs text-[#5c554c] mt-0.5">Doanh thu mỗi ngày</p>
+            </div>
+            <PriceInput value={dailyTarget} onChange={setDailyTarget} />
+          </div>
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-[#1a1816]">Mục tiêu tháng</p>
+              <p className="text-xs text-[#5c554c] mt-0.5">Doanh thu mỗi tháng</p>
+            </div>
+            <PriceInput value={monthlyTarget} onChange={setMonthlyTarget} />
+          </div>
+        </div>
+      </section>
+
+      {/* ── Holiday service fee ── */}
+      <section className="bg-white border border-[#e6dcc8] rounded-2xl overflow-hidden shadow-sm">
+        <SectionHeader icon="celebration" label="Phí phục vụ lễ/tết" iconColor="text-[#b91c1c]" />
+        <div className="px-5 py-4 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-[#1a1816]">Kích hoạt phí lễ/tết</p>
+              <p className="text-xs text-[#5c554c] mt-0.5">Cộng thêm vào mỗi đơn hàng</p>
+            </div>
+            <input
+              type="checkbox"
+              className="toggle toggle-success toggle-sm"
+              checked={holidayFee.enabled}
+              onChange={(e) => setHolidayFee((f) => ({ ...f, enabled: e.target.checked }))}
+            />
+          </div>
+
+          <div className={`space-y-3 transition-opacity ${holidayFee.enabled ? "opacity-100" : "opacity-40 pointer-events-none"}`}>
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-semibold text-[#1a1816]">Loại phí</p>
+                <p className="text-xs text-[#5c554c] mt-0.5">Cố định hoặc theo %</p>
+              </div>
+              <div className="flex rounded-xl overflow-hidden border border-[#e6dcc8] text-xs font-bold shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setHolidayFee((f) => ({ ...f, feeType: "absolute", amount: f.feeType === "percent" ? 5000 : f.amount }))}
+                  className={`min-h-[38px] px-3.5 py-1.5 transition-colors ${holidayFee.feeType === "absolute" ? "bg-[#0f2e24] text-[#f2c56b]" : "bg-[#fffbf4] text-[#5c554c]"}`}
+                >
+                  VNĐ
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHolidayFee((f) => ({ ...f, feeType: "percent", amount: f.feeType === "absolute" ? 10 : f.amount }))}
+                  className={`min-h-[38px] px-3.5 py-1.5 transition-colors ${holidayFee.feeType === "percent" ? "bg-[#0f2e24] text-[#f2c56b]" : "bg-[#fffbf4] text-[#5c554c]"}`}
+                >
+                  %
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-semibold text-[#1a1816]">Mức phí mỗi đơn</p>
+                <p className="text-xs text-[#5c554c] mt-0.5">
+                  {holidayFee.feeType === "percent" ? "Phần trăm trên tổng đơn (0–100)" : "Số tiền cố định (VNĐ)"}
+                </p>
+              </div>
+              {holidayFee.feeType === "percent" ? (
+                <div className="flex items-center gap-1 shrink-0">
+                  <input
+                    type="text"
+                    inputMode="decimal"
+                    pattern="[0-9]*\.?[0-9]*"
+                    className="input input-sm input-bordered w-20 text-right font-mono text-base"
+                    value={holidayFee.amount === 0 ? "" : String(holidayFee.amount)}
+                    onChange={(e) => {
+                      const raw = e.target.value.replace(/[^0-9.]/g, "");
+                      const n = parseFloat(raw);
+                      setHolidayFee((f) => ({ ...f, amount: isNaN(n) ? 0 : Math.min(100, Math.max(0, n)) }));
+                    }}
+                  />
+                  <span className="text-sm text-[#5c554c]">%</span>
+                </div>
+              ) : (
+                <PriceInput
+                  value={holidayFee.amount}
+                  onChange={(v) => setHolidayFee((f) => ({ ...f, amount: v }))}
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Special config */}
+      <section className="bg-white border border-[#e6dcc8] rounded-2xl overflow-hidden shadow-sm">
+        <SectionHeader icon="payments" label="Thiết lập đặc biệt" iconColor="text-[#0f2e24]" />
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-[#1a1816]">Kích hoạt thiết lập thu tiền</p>
+              <p className="text-xs text-[#5c554c] mt-0.5">Nhân viên có thể áp dụng thu tiền nhanh cho mỗi đơn hàng</p>
+            </div>
+            <input
+              type="checkbox"
+              className="toggle toggle-success toggle-sm"
+              checked={applyForcePaid}
+              onChange={(e) => setApplyForcePaid(e.target.checked)}
+            />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+
+  const noodlesBlock = (
+    <section className="bg-white border border-[#e6dcc8] rounded-2xl overflow-hidden shadow-sm">
+      <SectionHeader icon="ramen_dining" label="Giá món chính (các loại sợi)" iconColor="text-[#0f2e24]" />
+      <div className="p-5 space-y-4">
+        <p className="text-xs text-[#5c554c] italic">
+          Giá cơ bản mỗi loại sợi. Ghép nhiều sợi tính theo loại sợi đầu tiên.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {Object.values(NoodleType).map((nt) => (
+            <div key={nt} className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#fffbf4] border border-[#e6dcc8]">
+              <p className="text-sm font-bold text-[#0f2e24]">{NOODLE_LABELS[nt]}</p>
+              <PriceInput
+                value={noodlePrices[nt] ?? 0}
+                onChange={(v) => setNoodlePrices((p) => ({ ...p, [nt]: v }))}
+              />
+            </div>
+          ))}
         </div>
       </div>
+    </section>
+  );
 
-      <div className="px-4 max-w-2xl mx-auto space-y-4 pt-4">
-
-        {/* ── Revenue targets ── */}
-        <section className="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
-          <SectionHeader icon="flag" label="Mục tiêu doanh thu" />
-          <div className="px-4 py-4 space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-sm font-semibold text-on-surface">Mục tiêu ngày</p>
-                <p className="text-xs text-on-surface-variant mt-0.5">Doanh thu mỗi ngày</p>
-              </div>
-              <PriceInput value={dailyTarget} onChange={setDailyTarget} />
-            </div>
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-sm font-semibold text-on-surface">Mục tiêu tháng</p>
-                <p className="text-xs text-on-surface-variant mt-0.5">Doanh thu mỗi tháng</p>
-              </div>
-              <PriceInput value={monthlyTarget} onChange={setMonthlyTarget} />
-            </div>
-          </div>
-        </section>
-
-        {/* ── Holiday service fee ── */}
-        <section className="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
-          <SectionHeader icon="celebration" label="Phí phục vụ lễ/tết" iconColor="text-secondary" />
-          <div className="px-4 py-4 space-y-4">
-            {/* Enable toggle */}
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-sm font-semibold text-on-surface">Kích hoạt phí lễ/tết</p>
-                <p className="text-xs text-on-surface-variant mt-0.5">Cộng thêm vào mỗi đơn hàng</p>
-              </div>
-              <input
-                type="checkbox"
-                className="toggle toggle-primary toggle-sm"
-                checked={holidayFee.enabled}
-                onChange={(e) => setHolidayFee((f) => ({ ...f, enabled: e.target.checked }))}
-              />
-            </div>
-
-            {/* Fee type + amount — dimmed when disabled */}
-            <div className={`space-y-3 transition-opacity ${holidayFee.enabled ? "opacity-100" : "opacity-40 pointer-events-none"}`}>
-              {/* Type selector */}
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-sm font-semibold text-on-surface">Loại phí</p>
-                  <p className="text-xs text-on-surface-variant mt-0.5">Cố định hoặc theo %</p>
-                </div>
-                <div className="flex rounded-lg overflow-hidden border border-surface-container-high text-xs font-bold shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setHolidayFee((f) => ({ ...f, feeType: "absolute", amount: f.feeType === "percent" ? 5000 : f.amount }))}
-                    className={`px-3 py-1.5 transition-colors ${holidayFee.feeType === "absolute" ? "bg-primary text-on-primary" : "bg-surface text-on-surface-variant"}`}
-                  >
-                    VNĐ
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setHolidayFee((f) => ({ ...f, feeType: "percent", amount: f.feeType === "absolute" ? 10 : f.amount }))}
-                    className={`px-3 py-1.5 transition-colors ${holidayFee.feeType === "percent" ? "bg-primary text-on-primary" : "bg-surface text-on-surface-variant"}`}
-                  >
-                    %
-                  </button>
-                </div>
-              </div>
-
-              {/* Amount input */}
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-sm font-semibold text-on-surface">Mức phí mỗi đơn</p>
-                  <p className="text-xs text-on-surface-variant mt-0.5">
-                    {holidayFee.feeType === "percent" ? "Phần trăm trên tổng đơn (0–100)" : "Số tiền cố định (VNĐ)"}
-                  </p>
-                </div>
-                {holidayFee.feeType === "percent" ? (
-                  <div className="flex items-center gap-1 shrink-0">
-                    <input
-                      type="text"
-                      inputMode="decimal"
-                      pattern="[0-9]*\.?[0-9]*"
-                      className="input input-sm input-bordered w-20 text-right font-mono text-base"
-                      value={holidayFee.amount === 0 ? "" : String(holidayFee.amount)}
-                      onChange={(e) => {
-                        const raw = e.target.value.replace(/[^0-9.]/g, "");
-                        const n = parseFloat(raw);
-                        setHolidayFee((f) => ({ ...f, amount: isNaN(n) ? 0 : Math.min(100, Math.max(0, n)) }));
-                      }}
-                    />
-                    <span className="text-sm text-on-surface-variant">%</span>
-                  </div>
-                ) : (
+  const toppingsBlock = (
+    <div className="space-y-4">
+      {Object.values(ToppingCategory).map((cat) => {
+        const toppings = MENU_TOPPINGS.filter((t) => t.category === cat);
+        return (
+          <section
+            key={cat}
+            className="bg-white border border-[#e6dcc8] rounded-2xl overflow-hidden shadow-sm"
+          >
+            <SectionHeader icon="add_circle" label={`Topping – ${CATEGORY_LABELS[cat]}`} iconColor="text-[#b91c1c]" />
+            <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {toppings.map((t) => (
+                <div key={t.id} className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#fffbf4] border border-[#e6dcc8]">
+                  <p className="text-sm font-semibold text-[#1a1816]">{t.name}</p>
                   <PriceInput
-                    value={holidayFee.amount}
-                    onChange={(v) => setHolidayFee((f) => ({ ...f, amount: v }))}
-                  />
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Special config */}
-        <section className="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
-          <SectionHeader icon="celebration" label="Thiết lập đặc biệt" iconColor="text-secondary" />
-          <div className="px-4 py-4 space-y-4">
-            {/* Enable toggle */}
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-sm font-semibold text-on-surface">Kích hoạt thiết lập thu tiền</p>
-                <p className="text-xs text-on-surface-variant mt-0.5">Nhân viên có thể áp dụng các thiết lập thu tiền đặc biệt cho mỗi đơn hàng</p>
-              </div>
-              <input
-                type="checkbox"
-                className="toggle toggle-primary toggle-sm"
-                checked={applyForcePaid}
-                onChange={(e) => setApplyForcePaid(e.target.checked)}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* ── Main dish prices ── */}
-        <div className="collapse collapse-arrow bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
-          <input type="checkbox" defaultChecked />
-          <div className="collapse-title px-4 py-3 border-b border-surface-container flex items-center gap-2 !pr-12">
-            <span
-              className="material-symbols-outlined text-primary"
-              style={{ fontSize: 18, fontVariationSettings: "'FILL' 1" }}
-            >
-              ramen_dining
-            </span>
-            <span className="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant">
-              Giá món chính
-            </span>
-          </div>
-          <div className="collapse-content !px-0 !pb-0">
-            <div className="px-4 py-4 space-y-3">
-              <p className="text-xs text-on-surface-variant italic mb-1">
-                Giá cơ bản mỗi loại sợi. Ghép nhiều sợi sẽ cộng dồn.
-              </p>
-              {Object.values(NoodleType).map((nt) => (
-                <div key={nt} className="flex items-center justify-between gap-3">
-                  <p className="text-sm font-medium text-on-surface">{NOODLE_LABELS[nt]}</p>
-                  <PriceInput
-                    value={noodlePrices[nt] ?? 0}
-                    onChange={(v) => setNoodlePrices((p) => ({ ...p, [nt]: v }))}
+                    value={toppingPrices[t.id] ?? 0}
+                    onChange={(v) =>
+                      setToppingPrices((p) => ({ ...p, [t.id]: v }))
+                    }
                   />
                 </div>
               ))}
             </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+
+  const accountBlock = (
+    <div className="space-y-4">
+      <section className="bg-white border border-[#e6dcc8] rounded-2xl overflow-hidden shadow-sm">
+        <SectionHeader icon="manage_accounts" label="Tài khoản" iconColor="text-[#0f2e24]" />
+        <div className="px-5 py-5 space-y-1">
+          <p className="font-headline text-lg text-[#0f2e24] font-bold">Quản lý</p>
+          <p className="text-sm text-[#5c554c]">Đặc quyền Chủ quán · chị Mai</p>
+          <p className="text-sm text-[#5c554c] pt-1">Trạm Bến Tre #1</p>
+        </div>
+      </section>
+
+      <button
+        onClick={handleLogout}
+        className="w-full min-h-[48px] py-3 rounded-xl border-2 border-[#b91c1c]/30 text-[#b91c1c] font-body font-bold hover:bg-red-50 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+      >
+        <span className="material-symbols-outlined text-[18px]">logout</span>
+        Đăng xuất
+      </button>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#fffbf4]">
+      {/* ── Mobile View (< md): Sticky header + stacked sections ── */}
+      <div className="md:hidden pb-32">
+        <div className="sticky top-0 z-40 bg-[#0f2e24] text-[#fffbf4] safe-top">
+          <div className="h-14 flex items-center justify-between px-4">
+            <h1 className="font-headline text-xl text-[#f2c56b] font-bold">
+              Cài đặt
+            </h1>
+            {renderSaveButton(false)}
           </div>
         </div>
-
-        {/* ── Topping prices by category ── */}
-        {Object.values(ToppingCategory).map((cat) => {
-          const toppings = MENU_TOPPINGS.filter((t) => t.category === cat);
-          return (
-            <div
-              key={cat}
-              className="collapse collapse-arrow bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm"
-            >
-              <input type="checkbox" />
-              <div className="collapse-title px-4 py-3 border-b border-surface-container flex items-center gap-2 !pr-12">
-                <span
-                  className="material-symbols-outlined text-secondary"
-                  style={{ fontSize: 18, fontVariationSettings: "'FILL' 1" }}
-                >
-                  add_circle
-                </span>
-                <span className="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant">
-                  Topping – {CATEGORY_LABELS[cat]}
-                </span>
-              </div>
-              <div className="collapse-content !px-0 !pb-0">
-                <div className="px-4 py-4 space-y-3">
-                  {toppings.map((t) => (
-                    <div key={t.id} className="flex items-center justify-between gap-3">
-                      <p className="text-sm font-medium text-on-surface">{t.name}</p>
-                      <PriceInput
-                        value={toppingPrices[t.id] ?? 0}
-                        onChange={(v) =>
-                          setToppingPrices((p) => ({ ...p, [t.id]: v }))
-                        }
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          );
-        })}
-
-        {/* ── Account ── */}
-        <section className="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
-          <SectionHeader icon="manage_accounts" label="Tài khoản" iconColor="text-on-surface-variant" />
-          <div className="px-4 py-4 space-y-1">
-            <p className="font-headline text-on-surface font-bold">Quản lý</p>
-            <p className="text-sm text-on-surface-variant">Đặc quyền Chủ quán</p>
-            <p className="text-sm text-on-surface-variant mt-2">Trạm Bến Tre #1</p>
-          </div>
-        </section>
-
-        <button
-          onClick={handleLogout}
-          className="w-full py-4 rounded-xl border-2 border-error/30 text-error font-body font-semibold active:scale-[0.98] transition-all flex items-center justify-center gap-2"
-        >
-          <span className="material-symbols-outlined text-sm">logout</span>
-          Đăng xuất
-        </button>
+        <div className="px-4 space-y-4 pt-4">
+          {generalBlocks}
+          {noodlesBlock}
+          {toppingsBlock}
+          {accountBlock}
+        </div>
       </div>
 
+      {/* ── Tablet / Desktop View (md+): Master-Detail Layout ── */}
+      <div className="hidden md:grid md:grid-cols-12 min-h-screen">
+        {/* Left Master Column */}
+        <aside className="md:col-span-4 lg:col-span-3 bg-[#f5efe2] border-r border-[#e6dcc8] p-5 flex flex-col gap-2 sticky top-0 h-dvh">
+          <h1 className="font-headline text-2xl font-bold text-[#0f2e24] mb-3 px-1">
+            Cài đặt quán
+          </h1>
+          {SECTIONS.map(({ key, label, icon }) => {
+            const active = activeSection === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setActiveSection(key)}
+                className={`min-h-[48px] w-full px-4 rounded-xl flex items-center gap-3 text-left text-sm transition-colors ${
+                  active
+                    ? "bg-[#0f2e24] text-[#f2c56b] font-bold"
+                    : "text-[#5c554c] hover:bg-white font-semibold"
+                }`}
+              >
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  style={active ? { fontVariationSettings: "'FILL' 1" } : undefined}
+                >
+                  {icon}
+                </span>
+                <span>{label}</span>
+              </button>
+            );
+          })}
 
+          <div className="mt-auto pt-6 space-y-2.5">
+            {renderSaveButton(true)}
+            <button
+              onClick={handleLogout}
+              className="w-full min-h-[44px] rounded-xl border border-[#b91c1c]/30 text-[#b91c1c] font-semibold text-sm hover:bg-red-50 flex items-center justify-center gap-2 transition-colors"
+            >
+              <span className="material-symbols-outlined text-[18px]">logout</span>
+              Đăng xuất
+            </button>
+          </div>
+        </aside>
+
+        {/* Right Detail Editor */}
+        <main className="md:col-span-8 lg:col-span-9 p-6 lg:p-8 bg-[#fffbf4] overflow-y-auto">
+          <div className="max-w-3xl space-y-5">
+            <div>
+              <h2 className="font-headline text-2xl font-bold text-[#0f2e24]">
+                {SECTIONS.find((s) => s.key === activeSection)?.label}
+              </h2>
+              <p className="text-sm text-[#5c554c] mt-0.5">
+                {activeSection === "general" && "Thiết lập mục tiêu doanh thu, phụ thu dịp lễ và chế độ thu tiền nhanh."}
+                {activeSection === "noodles" && "Chỉnh sửa giá cơ bản cho từng loại sợi."}
+                {activeSection === "toppings" && "Chỉnh sửa giá nhân ăn kèm theo từng nhóm."}
+                {activeSection === "account" && "Thông tin quản trị và đăng xuất khỏi thiết bị."}
+              </p>
+            </div>
+
+            {activeSection === "general" && generalBlocks}
+            {activeSection === "noodles" && noodlesBlock}
+            {activeSection === "toppings" && toppingsBlock}
+            {activeSection === "account" && accountBlock}
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

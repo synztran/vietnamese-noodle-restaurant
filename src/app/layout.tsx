@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Serif, Be_Vietnam_Pro } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import PwaRegister from "@/components/PwaRegister";
 import "./globals.css";
 
 const notoSerif = Noto_Serif({
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
     title: "Ngọc Mai",
   },
   icons: {
+    icon: "/icon-192.png",
     apple: "/apple-touch-icon.png",
   },
 };
@@ -38,7 +40,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  themeColor: "#7e000a",
+  themeColor: "#0f2e24",
 };
 
 export default function RootLayout({
@@ -53,6 +55,7 @@ export default function RootLayout({
       className={`${notoSerif.variable} ${beVietnamPro.variable}`}
     >
       <body>
+        <PwaRegister />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

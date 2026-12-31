@@ -1,13 +1,15 @@
 {
 	"name": "Hủ Tiếu Ngọc Mai",
 	"short_name": "Ngọc Mai",
-	"description": "Hủ Tiếu Ngọc Mai — Bến Tre Since 2015",
+	"id": "/staff/orders",
+	"description": "Hủ Tiếu Ngọc Mai — Bến Tre Since 2013",
 	"start_url": "/staff/orders",
 	"scope": "/",
 	"display": "standalone",
+	"display_override": ["standalone", "minimal-ui"],
 	"orientation": "any",
-	"background_color": "#faf8f5",
-	"theme_color": "#7e000a",
+	"background_color": "#fffbf4",
+	"theme_color": "#0f2e24",
 	"categories": ["food", "lifestyle"],
 	"icons": [
 		{

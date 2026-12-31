@@ -92,7 +92,17 @@ function docToOrder(doc: Record<string, unknown>): IOrder {
 
 export async function getOrders(status?: OrderStatus): Promise<IOrder[]> {
 	await connectDB();
-	const query = status ? { status } : {};
+	const start = new Date();
+	start.setHours(0, 0, 0, 0);
+	const end = new Date();
+	end.setHours(23, 59, 59, 999);
+	const query: Record<string, unknown> = {
+		status: status ?? { $ne: OrderStatus.Cancelled },
+		$or: [
+			{ createdAt: { $gte: start, $lte: end } },
+			{ "scheduleOrder.scheduledAt": { $gte: start, $lte: end } },
+		],
+	};
 	const docs = await OrderModel.find(query).sort({ createdAt: -1 }).lean();
 	return docs.map((d) => docToOrder(d as unknown as Record<string, unknown>));
 }

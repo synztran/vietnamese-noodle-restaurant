@@ -104,11 +104,29 @@
 
   html {
     -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
   }
 
   body {
     @apply bg-surface text-on-surface font-body antialiased;
     min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+
+  /* Eliminate 300ms / double-tap zoom delay on iPadOS & iOS */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Prevent iPadOS/iOS Safari auto-zoom on input focus */
+  @media (pointer: coarse) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 
   h1,

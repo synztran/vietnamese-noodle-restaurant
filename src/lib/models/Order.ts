@@ -50,9 +50,11 @@ const OrderSchema = new Schema<IOrderDocument>(
 	{ timestamps: false, versionKey: false },
 );
 
-// Index for fast status-based live feed queries
+// Indexes for fast status-based, daily, scheduled, and orderNumber queries
 OrderSchema.index({ status: 1, createdAt: -1 });
 OrderSchema.index({ createdAt: -1 });
+OrderSchema.index({ "scheduleOrder.scheduledAt": -1 }, { sparse: true });
+OrderSchema.index({ orderNumber: -1 });
 
 const OrderModel =
 	(models.Order as mongoose.Model<IOrderDocument>) ||

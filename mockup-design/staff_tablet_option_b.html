@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option B — Quầy Thu Ngân 2 Cột (Ngọc Bích & Ngà) | Hủ Tiếu Ngọc Mai (iPad Pro 11" M4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --jade: #0f2e24;
+      --jade-light: #174335;
+      --jade-line: rgba(242, 197, 107, 0.24);
+      --ivory: #fffbf4;
+      --ivory-warm: #f5efe2;
+      --white: #ffffff;
+      --brass: #f2c56b;
+      --brass-dark: #d9a743;
+      --vermilion: #b91c1c;
+      --vermilion-dark: #991b1b;
+      --ink: #1a1816;
+      --ink-muted: #5c554c;
+      --line: #e6dcc8;
+      --amber-bg: #fef3c7;
+      --amber-text: #78350f;
+      --amber-line: #fcd34d;
+      --blue-bg: #dbeafe;
+      --blue-text: #1e3a8a;
+      --blue-line: #93c5fd;
+      --emerald-bg: #d1fae5;
+      --emerald-text: #064e3b;
+      --emerald-line: #6ee7b7;
+      --purple-bg: #f3e8ff;
+      --purple-text: #581c87;
+      --purple-line: #d8b4fe;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 10px rgba(15, 46, 36, 0.06);
+      --shadow-lg: 0 18px 40px rgba(15, 46, 36, 0.22);
+      --rail-w: 80px;
+    }
+
+    @media (min-width: 1024px) { :root { --rail-w: 212px; } }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: background 150ms ease, transform 120ms ease, border-color 150ms ease;
+    }
+    button:active { transform: scale(0.98); }
+
+    .hidden { display: none !important; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .serif { font-family: "Noto Serif", Georgia, "Times New Roman", serif; }
+    .svg-ic { width: 21px; height: 21px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--rail-w);
+      background: var(--jade);
+      color: var(--ivory);
+      border-right: 1px solid var(--jade-line);
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+    }
+    .brand {
+      padding: 22px 12px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    @media (min-width: 1024px) {
+      .brand { justify-content: flex-start; padding: 22px 18px 18px; }
+    }
+    .brand-seal {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--brass);
+      color: var(--jade);
+      font-family: "Noto Serif", Georgia, serif;
+      font-weight: 700;
+      font-size: 21px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-text { display: none; }
+    @media (min-width: 1024px) { .brand-text { display: block; } }
+    .brand-top { font-family: "Noto Serif", Georgia, serif; font-style: italic; font-weight: 700; color: var(--brass); font-size: 16px; line-height: 1.15; }
+    .brand-bot { font-family: "Noto Serif", Georgia, serif; font-style: italic; font-weight: 700; color: var(--ivory); font-size: 16px; line-height: 1.15; }
+    .brand-sub { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,251,244,0.65); margin-top: 3px; }
+
+    .nav-list {
+      flex: 1;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav-btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,251,244,0.8);
+    }
+    .nav-btn:hover { background: var(--jade-light); color: var(--ivory); }
+    .nav-btn.active { background: var(--brass); color: var(--jade); font-weight: 800; }
+    @media (min-width: 1024px) {
+      .nav-btn {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 10px 14px;
+        font-size: 14px;
+      }
+    }
+
+    .shift-box {
+      display: none;
+      margin: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--jade-light);
+      border: 1px solid var(--jade-line);
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 1024px) { .shift-box { display: flex; } }
+    .shift-head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brass); }
+    .live-dot { width: 8px; height: 8px; border-radius: 999px; background: #34d399; }
+    .shift-rev { font-size: 18px; font-weight: 800; color: var(--ivory); }
+    .shift-meta { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,251,244,0.8); border-top: 1px solid rgba(255,255,255,0.12); padding-top: 8px; }
+
+    /* ===== Workspace ===== */
+    .workspace {
+      flex: 1;
+      padding-left: var(--rail-w);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== View 1: Always-on Split Pane ===== */
+    .split-pos {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 100vh;
+    }
+    @media (min-width: 1024px) {
+      .split-pos { grid-template-columns: 7fr 5fr; }
+    }
+
+    .orders-pane {
+      display: flex;
+      flex-direction: column;
+      background: var(--ivory);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 1024px) {
+      .orders-pane { border-bottom: none; border-right: 1px solid var(--line); }
+    }
+
+    .orders-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 251, 244, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .orders-title { font-family: "Noto Serif", Georgia, serif; font-weight: 700; font-size: 22px; color: var(--jade); line-height: 1.15; }
+    .orders-sub { font-size: 12px; color: var(--ink-muted); font-weight: 500; margin-top: 2px; }
+
+    .rev-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 16px;
+      border-radius: var(--radius-md);
+      background: var(--jade);
+      color: var(--ivory);
+    }
+    .rev-pill-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brass); }
+    .rev-pill-val { font-size: 16px; font-weight: 800; }
+    .rev-div { width: 1px; height: 28px; background: rgba(255,255,255,0.2); }
+
+    .filter-strip {
+      padding: 12px 20px;
+      background: var(--ivory-warm);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .pill-btn {
+      min-height: 46px;
+      padding: 0 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-btn.active { background: var(--jade); color: var(--brass); border-color: var(--jade); font-weight: 700; }
+    .pill-btn.sched { color: var(--purple-text); border-color: var(--purple-line); }
+    .pill-btn.sched.active { background: var(--jade); color: var(--brass); border-color: var(--jade); }
+
+    .cards-grid {
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-content: start;
+      flex: 1;
+    }
+    @media (min-width: 680px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .order-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .order-card.urgent {
+      border-color: var(--vermilion);
+      box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.14);
+    }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .card-table { font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+    .card-meta { font-size: 12px; color: var(--ink-muted); margin-top: 3px; }
+    .card-meta.urgent { color: var(--vermilion); font-weight: 700; }
+
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-badge.pending { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-line); }
+    .status-badge.cooking { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-line); }
+    .status-badge.served { background: var(--emerald-bg); color: var(--emerald-text); border-color: var(--emerald-line); }
+    .status-badge.scheduled { background: var(--purple-bg); color: var(--purple-text); border-color: var(--purple-line); }
+
+    .dish-list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+    }
+    .note-tag {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fee2e2;
+      color: var(--vermilion);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .card-foot { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 9px; }
+    .card-total-row { display: flex; align-items: center; justify-content: space-between; }
+    .card-total-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+    .card-total { font-size: 18px; font-weight: 800; color: var(--vermilion); }
+
+    .btn-action {
+      width: 100%;
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: #fff;
+    }
+    .btn-action.pending { background: #b45309; }
+    .btn-action.cooking { background: #1d4ed8; }
+    .btn-action.served { background: var(--jade); color: var(--brass); }
+    .btn-action.scheduled { background: #6b21a8; }
+
+    /* ===== Right Docked POS Panel ===== */
+    .pos-pane {
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 1024px) {
+      .pos-pane { position: sticky; top: 0; height: 100vh; }
+    }
+    .pos-head {
+      background: var(--jade);
+      color: var(--ivory);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pos-head-title { font-family: "Noto Serif", Georgia, serif; font-size: 18px; font-weight: 700; line-height: 1.15; }
+    .pos-head-sub { font-size: 11px; color: rgba(255,251,244,0.72); }
+    .table-input {
+      width: 112px;
+      min-height: 46px;
+      border-radius: 12px;
+      background: var(--jade-light);
+      border: 1px solid rgba(242,197,107,0.55);
+      color: var(--brass);
+      font-weight: 800;
+      font-size: 14px;
+      text-align: center;
+      outline: none;
+    }
+
+    .pos-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--jade);
+    }
+    .noodle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .noodle-btn {
+      min-height: 54px;
+      padding: 8px 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      text-align: center;
+    }
+    .noodle-btn.active {
+      background: var(--jade);
+      border-color: var(--jade);
+      color: var(--brass);
+      font-weight: 800;
+    }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .top-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .top-btn.active {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .add-row { display: flex; gap: 8px; }
+    .note-input {
+      flex: 1;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      font-size: 14px;
+      outline: none;
+    }
+    .btn-brass {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      background: var(--brass);
+      color: var(--jade);
+      font-weight: 800;
+      font-size: 14px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-brass:hover { background: var(--brass-dark); }
+
+    .basket-wrap { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .basket-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .pos-foot {
+      padding: 14px 18px;
+      background: var(--ivory-warm);
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-send {
+      width: 100%;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      background: var(--jade);
+      color: var(--brass);
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-send:hover { background: var(--jade-light); }
+
+    /* ===== View 2: History ===== */
+    .hist-header {
+      background: var(--jade);
+      color: var(--ivory);
+      padding: 24px 26px;
+      border-bottom: 1px solid var(--jade-line);
+    }
+    .hist-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .hist-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) { .hist-kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    .hist-kpi {
+      background: var(--jade-light);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .hist-kpi.highlight { border-color: rgba(242,197,107,0.45); }
+    .hist-kpi-val { font-size: 28px; font-weight: 800; margin-top: 6px; }
+    .hist-btn {
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      background: var(--jade-light);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--ivory);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .hist-btn.active { background: var(--brass); color: var(--jade); border-color: var(--brass); font-weight: 800; }
+    .hist-grid {
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 768px) { .hist-grid { grid-template-columns: repeat(2, 1fr); } }
+    .hist-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ===== View 3: Settings Master-Detail ===== */
+    .settings-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 100vh;
+    }
+    @media (min-width: 768px) { .settings-shell { grid-template-columns: 4fr 8fr; } }
+    @media (min-width: 1024px) { .settings-shell { grid-template-columns: 3fr 9fr; } }
+    .settings-nav {
+      background: var(--ivory-warm);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .settings-nav { border-bottom: none; border-right: 1px solid var(--line); }
+    }
+    .stab-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .stab-btn:hover { background: var(--white); }
+    .stab-btn.active { background: var(--jade); color: var(--brass); font-weight: 800; }
+    .btn-save {
+      width: 100%;
+      min-height: 50px;
+      border-radius: var(--radius-md);
+      background: var(--vermilion);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .btn-save:hover { background: var(--vermilion-dark); }
+    .settings-body { padding: 26px; background: var(--ivory); }
+    .settings-detail { max-width: 760px; display: flex; flex-direction: column; gap: 18px; }
+    .setting-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      font-size: 16px;
+      font-weight: 800;
+      outline: none;
+    }
+    .input:focus { border-color: var(--jade); background: var(--white); }
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .two-col { grid-template-columns: repeat(2, 1fr); } }
+    .price-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .price-box input {
+      width: 124px;
+      min-height: 46px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      text-align: right;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      padding: 13px 20px;
+      border-radius: 14px;
+      background: var(--jade);
+      color: var(--brass);
+      border: 1px solid rgba(242,197,107,0.45);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== FIXED DEEP JADE SIDEBAR ==================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-seal">梅</div>
+      <div class="brand-text">
+        <div class="brand-top">Hủ Tiếu</div>
+        <div class="brand-bot">Ngọc Mai</div>
+        <div class="brand-sub">Since 2013</div>
+      </div>
+    </div>
+
+    <nav class="nav-list">
+      <button class="nav-btn active" data-nav="orders" onclick="switchView('orders')">
+        <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10M9 12h6M9 8h6"/></svg>
+        <span>Đơn hàng</span>
+      </button>
+      <button class="nav-btn" data-nav="history" onclick="switchView('history')">
+        <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+        <span>Lịch sử</span>
+      </button>
+      <button class="nav-btn" data-nav="settings" onclick="switchView('settings')">
+        <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Cài đặt</span>
+      </button>
+    </nav>
+
+    <div class="shift-box">
+      <div class="shift-head"><span>Ca hiện tại</span><span class="live-dot"></span></div>
+      <div>
+        <div style="font-size:11px;color:rgba(255,251,244,0.7);">Doanh thu ca</div>
+        <div class="shift-rev tabular" id="side-rev">9.640.000đ</div>
+      </div>
+      <div class="shift-meta">
+        <span>Đơn mở: <strong style="color:var(--brass);" class="tabular" id="side-open">6</strong></span>
+        <span>Đã thu: <strong class="tabular" id="side-paid">142</strong></span>
+      </div>
+      <div style="font-size:10px;color:rgba(255,251,244,0.52);">Option B · Ngọc Bích &amp; Ngà</div>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <div class="workspace">
+
+    <!-- ==================== VIEW 1: SPLIT-PANE POS ==================== -->
+    <main id="view-orders" class="split-pos">
+      <section class="orders-pane">
+        <header class="orders-header">
+          <div>
+            <h1 class="orders-title">Quầy đơn &amp; Bếp</h1>
+            <p class="orders-sub">Chị Mai · Bến Tre · iPad Pro 11" M4</p>
+          </div>
+          <div class="rev-pill">
+            <div>
+              <div class="rev-pill-label">Doanh thu hôm nay</div>
+              <div class="rev-pill-val tabular" id="top-rev">9.640.000đ</div>
+            </div>
+            <div class="rev-div"></div>
+            <div style="text-align:center;">
+              <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:rgba(255,251,244,0.7);">Đang mở</div>
+              <div class="rev-pill-val tabular" style="color:var(--brass);" id="top-open">6</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="filter-strip">
+          <button class="pill-btn active" data-filter="all" onclick="setOrderFilter('all')">Tất cả (6)</button>
+          <button class="pill-btn" data-filter="pending" onclick="setOrderFilter('pending')">Chờ xử lý (2)</button>
+          <button class="pill-btn" data-filter="cooking" onclick="setOrderFilter('cooking')">Đang nấu (2)</button>
+          <button class="pill-btn" data-filter="served" onclick="setOrderFilter('served')">Đã phục vụ (2)</button>
+          <button class="pill-btn sched" data-filter="scheduled" onclick="setOrderFilter('scheduled')">Đặt trước (1)</button>
+        </div>
+
+        <div id="orders-grid" class="cards-grid"></div>
+      </section>
+
+      <!-- Always-On Docked POS -->
+      <aside class="pos-pane">
+        <div class="pos-head">
+          <div>
+            <div class="pos-head-title">Ghi đơn nhanh</div>
+            <div class="pos-head-sub">Chạm là thêm — không cần mở popup</div>
+          </div>
+          <input id="pos-table" class="table-input" type="text" value="Bàn 08" />
+        </div>
+
+        <div class="pos-scroll">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="section-label">Chọn sợi (ghép được)</span>
+              <span id="pos-noodle-label" style="font-size:12px;font-weight:700;color:var(--vermilion);">Hủ tiếu</span>
+            </div>
+            <div id="pos-noodles" class="noodle-grid"></div>
+          </div>
+
+          <div>
+            <span class="section-label">Chọn topping</span>
+            <div id="pos-toppings" style="display:flex;flex-direction:column;gap:12px;margin-top:8px;"></div>
+          </div>
+
+          <div class="add-row">
+            <input id="pos-note" class="note-input" type="text" placeholder="Ghi chú (Khô, ít giá...)" />
+            <button class="btn-brass" onclick="addBowl()">+ Thêm tô</button>
+          </div>
+
+          <div class="basket-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="section-label" style="color:var(--ink-muted);">Giỏ món bàn này (<span id="cart-count">0</span> tô)</span>
+              <button style="font-size:12px;font-weight:700;color:var(--vermilion);" onclick="clearCart()">Xóa hết</button>
+            </div>
+            <div id="cart-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+
+        <div class="pos-foot">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:14px;font-weight:600;color:var(--ink-muted);">Tổng tạm tính</span>
+            <span id="cart-total" class="tabular" style="font-size:24px;font-weight:800;color:var(--vermilion);">0đ</span>
+          </div>
+          <button class="btn-send" onclick="submitOrder()">Gửi đơn xuống bếp</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ==================== VIEW 2: HISTORY ==================== -->
+    <main id="view-history" class="hidden">
+      <header class="hist-header">
+        <div class="hist-top">
+          <div>
+            <h1 class="serif" style="font-size:28px;color:var(--brass);">Lịch sử đơn hàng</h1>
+            <p style="font-size:14px;color:rgba(255,251,244,0.75);margin-top:3px;">Đối soát doanh thu quán Hủ Tiếu Ngọc Mai</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="hist-btn active" data-hpreset="today" onclick="setHistoryPreset('today')">Hôm nay</button>
+            <button class="hist-btn" data-hpreset="7d" onclick="setHistoryPreset('7d')">7 ngày</button>
+            <button class="hist-btn" data-hpreset="month" onclick="setHistoryPreset('month')">Tháng này</button>
+          </div>
+        </div>
+        <div class="hist-kpi-grid">
+          <div class="hist-kpi highlight">
+            <div class="rev-pill-label">Tổng doanh thu</div>
+            <div id="h-rev" class="hist-kpi-val tabular">9.640.000đ</div>
+          </div>
+          <div class="hist-kpi">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:rgba(255,251,244,0.7);">Đơn hoàn tất</div>
+            <div id="h-cnt" class="hist-kpi-val tabular">142 đơn</div>
+          </div>
+          <div class="hist-kpi">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:rgba(255,251,244,0.7);">Trung bình mỗi bàn</div>
+            <div id="h-avg" class="hist-kpi-val tabular" style="color:var(--brass);">67.887đ</div>
+          </div>
+        </div>
+      </header>
+      <section id="history-grid" class="hist-grid"></section>
+    </main>
+
+    <!-- ==================== VIEW 3: SETTINGS ==================== -->
+    <main id="view-settings" class="settings-shell hidden">
+      <aside class="settings-nav">
+        <h1 class="serif" style="font-size:23px;color:var(--jade);margin-bottom:8px;">Cài đặt quán</h1>
+        <button class="stab-btn active" data-stab="general" onclick="switchSettingsTab('general')">Tổng quan &amp; Phụ thu</button>
+        <button class="stab-btn" data-stab="noodles" onclick="switchSettingsTab('noodles')">Giá các loại sợi</button>
+        <button class="stab-btn" data-stab="toppings" onclick="switchSettingsTab('toppings')">Giá topping</button>
+        <div style="margin-top:auto;padding-top:20px;">
+          <button class="btn-save" onclick="showToast('Đã lưu cài đặt quán thành công!')">Lưu thay đổi</button>
+        </div>
+      </aside>
+      <section class="settings-body">
+        <div id="settings-detail" class="settings-detail"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"><span id="toast-msg"></span></div>
+
+  <script>
+    const NOODLES = [
+      { id: 'Hủ tiếu', price: 25000 },
+      { id: 'Bánh canh', price: 25000 },
+      { id: 'Mì gói', price: 25000 },
+      { id: 'Mì bột', price: 28000 },
+      { id: 'Mì tươi', price: 30000 },
+      { id: 'Nui', price: 25000 },
+    ];
+    const TOPPING_GROUPS = [
+      { category: 'Gà', items: [
+        { id: 'ga-xe', name: 'Thịt gà xé', price: 15000 },
+        { id: 'canh-ga', name: 'Cánh gà', price: 18000 },
+        { id: 'dui-ga', name: 'Đùi gà', price: 25000 },
+      ]},
+      { category: 'Heo', items: [
+        { id: 'heo-tuoi', name: 'Thịt heo tươi', price: 15000 },
+        { id: 'duoi-heo', name: 'Đuôi heo', price: 25000 },
+        { id: 'long-heo', name: 'Lòng heo', price: 15000 },
+        { id: 'xuong-heo', name: 'Xương heo', price: 20000 },
+      ]},
+      { category: 'Hải sản', items: [
+        { id: 'tom', name: 'Tôm', price: 20000 },
+        { id: 'muc', name: 'Mực', price: 20000 },
+      ]},
+      { category: 'Món kèm & Đặc biệt', items: [
+        { id: 'trung-cut', name: 'Trứng cút', price: 5000 },
+        { id: 'hoanh-thanh', name: 'Hoành thánh', price: 20000 },
+      ]},
+    ];
+    const TOPPING_MAP = {};
+    TOPPING_GROUPS.forEach(g => g.items.forEach(i => TOPPING_MAP[i.id] = i));
+
+    let orders = [
+      { id: '1042', table: 'Bàn 03', status: 'pending', mins: 1, secs: 45, dishes: [{ label: 'Hủ tiếu + Mì tươi', tops: 'Xương heo, Hoành thánh', note: 'Khô, ít giá' }, { label: 'Bánh canh', tops: 'Đuôi heo, Trứng cút', note: '' }], total: 120000 },
+      { id: '1043', table: 'Bàn 07', status: 'pending', mins: 6, secs: 18, dishes: [{ label: 'Hủ tiếu', tops: 'Tôm, Mực, Thịt heo tươi', note: 'Không hành' }], total: 80000 },
+      { id: '1040', table: 'Bàn 02', status: 'cooking', mins: 4, secs: 10, dishes: [{ label: 'Mì tươi', tops: 'Hoành thánh, Thịt gà xé', note: 'Nước trong' }, { label: 'Nui', tops: 'Đùi gà, Trứng cút', note: '' }], total: 120000 },
+      { id: '1041', table: 'Mang về #4', status: 'cooking', mins: 2, secs: 52, dishes: [{ label: 'Hủ tiếu', tops: 'Thịt heo tươi, Lòng heo', note: 'Để riêng nước' }], total: 55000 },
+      { id: '1038', table: 'Bàn 01', status: 'served', mins: 9, secs: 30, dishes: [{ label: 'Bánh canh', tops: 'Cánh gà, Trứng cút', note: '' }, { label: 'Mì gói', tops: 'Xương heo', note: '' }], total: 93000 },
+      { id: '1039', table: 'Bàn 05', status: 'served', mins: 7, secs: 12, dishes: [{ label: 'Hủ tiếu', tops: 'Hoành thánh, Tôm', note: 'Khô' }], total: 65000 },
+      { id: 'S-201', table: 'Đặt trước · Anh Hùng', status: 'scheduled', mins: 0, secs: 0, dishes: [{ label: '4× Hủ tiếu xương ống', tops: '2× Hoành thánh thủ công', note: 'Hẹn 18:00 · 0908 123 456' }], total: 310000 },
+    ];
+    let historyData = [
+      { id: '#1037', table: 'Bàn 04', time: '13:22', desc: '2× Hủ tiếu (Xương heo, Hoành thánh)', total: 130000 },
+      { id: '#1036', table: 'Bàn 06', time: '13:15', desc: '1× Bánh canh (Đuôi heo), 1× Mì tươi (Tôm)', total: 100000 },
+      { id: '#1035', table: 'Mang về #3', time: '13:02', desc: '3× Hủ tiếu (Thịt heo tươi, Trứng cút)', total: 135000 },
+      { id: '#1034', table: 'Bàn 02', time: '12:51', desc: '1× Nui (Đùi gà), 1× Mì bột (Cánh gà)', total: 96000 },
+      { id: '#1033', table: 'Bàn 01', time: '12:40', desc: '2× Hủ tiếu (Hoành thánh, Tôm, Mực)', total: 170000 },
+      { id: '#1032', table: 'Bàn 05', time: '12:24', desc: '1× Bánh canh (Xương heo, Lòng heo)', total: 60000 },
+    ];
+
+    let currentFilter = 'all';
+    let currentSettingsTab = 'general';
+    let selectedNoodles = ['Hủ tiếu'];
+    let selectedTops = [];
+    let cart = [];
+    let revenue = 9640000;
+    let paidCount = 142;
+
+    const fmt = n => n.toLocaleString('vi-VN') + 'đ';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function switchView(view) {
+      ['orders', 'history', 'settings'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+      });
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === view));
+    }
+
+    function setOrderFilter(f) { currentFilter = f; renderOrders(); }
+
+    function advanceOrder(id) {
+      const o = orders.find(x => x.id === id);
+      if (!o) return;
+      if (o.status === 'scheduled') { o.status = 'pending'; showToast(`Đã kích hoạt ${o.table}`); }
+      else if (o.status === 'pending') { o.status = 'cooking'; showToast(`${o.table} → Đang nấu`); }
+      else if (o.status === 'cooking') { o.status = 'served'; showToast(`${o.table} → Đã phục vụ`); }
+      else {
+        orders = orders.filter(x => x.id !== id);
+        revenue += o.total; paidCount += 1;
+        historyData.unshift({
+          id: '#' + o.id, table: o.table,
+          time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+          desc: o.dishes.map(d => `${d.label} (${d.tops || 'cơ bản'})`).join(', '),
+          total: o.total,
+        });
+        showToast(`Thanh toán thành công ${o.table}: ${fmt(o.total)}`);
+        renderHistory();
+      }
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const counts = {
+        all: orders.filter(o => o.status !== 'scheduled').length,
+        pending: orders.filter(o => o.status === 'pending').length,
+        cooking: orders.filter(o => o.status === 'cooking').length,
+        served: orders.filter(o => o.status === 'served').length,
+        scheduled: orders.filter(o => o.status === 'scheduled').length,
+      };
+      const labels = {
+        all: `Tất cả (${counts.all})`, pending: `Chờ xử lý (${counts.pending})`,
+        cooking: `Đang nấu (${counts.cooking})`, served: `Đã phục vụ (${counts.served})`,
+        scheduled: `Đặt trước (${counts.scheduled})`,
+      };
+      document.querySelectorAll('.pill-btn').forEach(b => {
+        b.textContent = labels[b.dataset.filter];
+        b.classList.toggle('active', b.dataset.filter === currentFilter);
+      });
+
+      const list = currentFilter === 'all' ? orders.filter(o => o.status !== 'scheduled') : orders.filter(o => o.status === currentFilter);
+      const badgeTxt = { pending: 'Chờ xử lý', cooking: 'Đang nấu', served: 'Đã phục vụ', scheduled: 'Đặt trước' };
+      const btnTxt = { pending: 'Bắt đầu nấu', cooking: 'Đã phục vụ', served: 'Thanh toán ngay', scheduled: 'Kích hoạt đơn' };
+
+      document.getElementById('orders-grid').innerHTML = list.length ? list.map(o => {
+        const urgent = o.status === 'pending' && o.mins >= 5;
+        return `
+          <article class="order-card ${urgent ? 'urgent' : ''}">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="card-head">
+                <div>
+                  <div class="card-table">${o.table}</div>
+                  <div class="card-meta tabular ${urgent ? 'urgent' : ''}">#${o.id} · ${o.status === 'scheduled' ? 'Hẹn trước' : `${o.mins}p ${String(o.secs).padStart(2,'0')}g`}${urgent ? ' · Gấp!' : ''}</div>
+                </div>
+                <span class="status-badge ${o.status}">${badgeTxt[o.status]}</span>
+              </div>
+              <ul class="dish-list">
+                ${o.dishes.map(d => `
+                  <li>
+                    <strong>${d.label}</strong>${d.tops ? `<span style="color:var(--ink-muted);"> · ${d.tops}</span>` : ''}
+                    ${d.note ? `<div><span class="note-tag">${d.note}</span></div>` : ''}
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <div class="card-foot">
+              <div class="card-total-row">
+                <span class="card-total-label">Thành tiền</span>
+                <span class="card-total tabular">${fmt(o.total)}</span>
+              </div>
+              <button class="btn-action ${o.status}" onclick="advanceOrder('${o.id}')">${btnTxt[o.status]}</button>
+            </div>
+          </article>
+        `;
+      }).join('') : `<div style="grid-column:1/-1;text-align:center;padding:60px 12px;color:var(--ink-muted);">Không có đơn hàng nào ở trạng thái này.</div>`;
+
+      document.getElementById('top-rev').textContent = fmt(revenue);
+      document.getElementById('side-rev').textContent = fmt(revenue);
+      document.getElementById('top-open').textContent = counts.all;
+      document.getElementById('side-open').textContent = counts.all;
+      document.getElementById('side-paid').textContent = paidCount;
+    }
+
+    function renderPos() {
+      document.getElementById('pos-noodle-label').textContent = selectedNoodles.length ? selectedNoodles.join(' + ') : 'Chưa chọn';
+      document.getElementById('pos-noodles').innerHTML = NOODLES.map(n => `
+        <button type="button" class="noodle-btn ${selectedNoodles.includes(n.id) ? 'active' : ''}" onclick="toggleNoodle('${n.id}')">
+          <div style="font-size:14px;font-weight:700;">${n.id}</div>
+          <div class="tabular" style="font-size:11px;opacity:0.8;">${n.price / 1000}k</div>
+        </button>
+      `).join('');
+      document.getElementById('pos-toppings').innerHTML = TOPPING_GROUPS.map(g => `
+        <div>
+          <span class="section-label" style="color:var(--ink-muted);">${g.category}</span>
+          <div class="chip-wrap">
+            ${g.items.map(i => `
+              <button type="button" class="top-btn ${selectedTops.includes(i.id) ? 'active' : ''}" onclick="toggleTop('${i.id}')">
+                ${i.name} +${i.price / 1000}k
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      renderCart();
+    }
+    function toggleNoodle(id) { selectedNoodles = selectedNoodles.includes(id) ? selectedNoodles.filter(x => x !== id) : [...selectedNoodles, id]; renderPos(); }
+    function toggleTop(id) { selectedTops = selectedTops.includes(id) ? selectedTops.filter(x => x !== id) : [...selectedTops, id]; renderPos(); }
+    function addBowl() {
+      if (!selectedNoodles.length) { showToast('Chọn ít nhất 1 loại sợi trước'); return; }
+      const price = selectedNoodles.reduce((a, id) => a + (NOODLES.find(n => n.id === id)?.price || 0), 0)
+        + selectedTops.reduce((a, id) => a + (TOPPING_MAP[id]?.price || 0), 0);
+      cart.push({ label: selectedNoodles.join(' + '), tops: selectedTops.map(id => TOPPING_MAP[id]?.name).join(', '), note: document.getElementById('pos-note').value.trim(), price });
+      selectedTops = [];
+      document.getElementById('pos-note').value = '';
+      renderPos();
+    }
+    function clearCart() { cart = []; renderCart(); }
+    function renderCart() {
+      document.getElementById('cart-count').textContent = cart.length;
+      document.getElementById('cart-total').textContent = fmt(cart.reduce((a, b) => a + b.price, 0));
+      document.getElementById('cart-list').innerHTML = cart.length
+        ? cart.map((c, idx) => `
+          <div class="basket-item">
+            <div>
+              <strong style="font-size:14px;">${c.label}</strong>
+              ${c.tops ? `<div style="font-size:12px;color:var(--ink-muted);">${c.tops}</div>` : ''}
+              ${c.note ? `<div style="font-size:12px;color:var(--vermilion);font-weight:600;">${c.note}</div>` : ''}
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <strong class="tabular" style="font-size:14px;color:var(--vermilion);">${fmt(c.price)}</strong>
+              <button style="width:32px;height:32px;border-radius:8px;color:var(--ink-muted);" onclick="cart.splice(${idx},1);renderCart();">✕</button>
+            </div>
+          </div>
+        `).join('')
+        : `<p style="text-align:center;font-size:12px;color:var(--ink-muted);padding:16px;border:1px dashed var(--line);border-radius:12px;">Chưa có tô nào. Chạm sợi &amp; topping rồi bấm <strong>Thêm tô</strong>.</p>`;
+    }
+    function submitOrder() {
+      if (!cart.length) { showToast('Giỏ bàn đang trống'); return; }
+      const table = document.getElementById('pos-table').value.trim() || 'Bàn mới';
+      orders.unshift({ id: String(Math.floor(1044 + Math.random() * 50)), table, status: 'pending', mins: 0, secs: 1, dishes: [...cart], total: cart.reduce((a, b) => a + b.price, 0) });
+      cart = []; currentFilter = 'all';
+      renderOrders(); renderCart();
+      showToast(`Đã gửi đơn ${table} xuống bếp!`);
+    }
+
+    function setHistoryPreset(p) {
+      document.querySelectorAll('.hist-btn').forEach(b => b.classList.toggle('active', b.dataset.hpreset === p));
+      const s = {
+        today: { rev: '9.640.000đ', cnt: '142 đơn', avg: '67.887đ' },
+        '7d': { rev: '64.280.000đ', cnt: '918 đơn', avg: '70.022đ' },
+        month: { rev: '278.450.000đ', cnt: '3.940 đơn', avg: '70.673đ' },
+      }[p];
+      document.getElementById('h-rev').textContent = s.rev;
+      document.getElementById('h-cnt').textContent = s.cnt;
+      document.getElementById('h-avg').textContent = s.avg;
+    }
+    function renderHistory() {
+      document.getElementById('history-grid').innerHTML = historyData.map(h => `
+        <article class="hist-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+            <div>
+              <strong style="font-size:18px;color:var(--jade);">${h.table}</strong>
+              <span class="tabular" style="font-size:13px;color:var(--ink-muted);margin-left:6px;">${h.id}</span>
+              <div class="tabular" style="font-size:12px;color:var(--ink-muted);margin-top:2px;">${h.time} hôm nay</div>
+            </div>
+            <span class="status-badge served">Đã thanh toán</span>
+          </div>
+          <p style="font-size:14px;border-top:1px solid var(--line);padding-top:10px;">${h.desc}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="card-total-label">Thực thu</span>
+            <span class="tabular" style="font-size:20px;font-weight:800;color:var(--vermilion);">${fmt(h.total)}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function switchSettingsTab(tab) {
+      currentSettingsTab = tab;
+      document.querySelectorAll('.stab-btn').forEach(b => b.classList.toggle('active', b.dataset.stab === tab));
+      renderSettingsDetail();
+    }
+    function renderSettingsDetail() {
+      const c = document.getElementById('settings-detail');
+      if (currentSettingsTab === 'general') {
+        c.innerHTML = `
+          <div><h2 class="serif" style="font-size:24px;color:var(--jade);">Tổng quan &amp; Phụ thu</h2><p style="font-size:14px;color:var(--ink-muted);">Thiết lập mục tiêu doanh thu, phụ thu dịp lễ và thanh toán nhanh.</p></div>
+          <div class="setting-card">
+            <label style="font-size:14px;font-weight:700;">Mục tiêu doanh thu ngày (VNĐ)<input class="input tabular" style="margin-top:6px;" value="15000000" /></label>
+            <label style="font-size:14px;font-weight:700;">Mục tiêu doanh thu tháng (VNĐ)<input class="input tabular" style="margin-top:6px;" value="400000000" /></label>
+          </div>
+          <div class="setting-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong style="font-size:15px;">Phụ thu ngày lễ / Tết</strong><p style="font-size:12px;color:var(--ink-muted);">Tự động cộng thêm vào đơn mới tạo</p></div>
+              <input type="checkbox" style="width:24px;height:24px;accent-color:var(--jade);" />
+            </div>
+            <div class="two-col">
+              <input class="input tabular" value="5000" />
+              <select class="input" style="font-size:14px;font-weight:700;"><option>Số tiền cố định (đ / đơn)</option><option>Phần trăm (% / tổng đơn)</option></select>
+            </div>
+          </div>
+          <div class="setting-card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:14px;">
+            <div><strong style="font-size:15px;">Thanh toán nhanh (Force Paid)</strong><p style="font-size:12px;color:var(--ink-muted);">Đánh dấu Đã thanh toán ngay không cần chờ đủ bước bếp.</p></div>
+            <input type="checkbox" checked style="width:24px;height:24px;accent-color:var(--jade);" />
+          </div>
+        `;
+      } else if (currentSettingsTab === 'noodles') {
+        c.innerHTML = `
+          <div><h2 class="serif" style="font-size:24px;color:var(--jade);">Giá các loại sợi</h2><p style="font-size:14px;color:var(--ink-muted);">Áp dụng làm giá cơ bản khi nhân viên chọn sợi ở Quầy đơn nhanh.</p></div>
+          <div class="setting-card"><div class="two-col">${NOODLES.map(n => `<div class="price-box"><span style="color:var(--jade);">${n.id}</span><input class="tabular" value="${n.price}" /></div>`).join('')}</div></div>
+        `;
+      } else {
+        c.innerHTML = `
+          <div><h2 class="serif" style="font-size:24px;color:var(--jade);">Giá topping</h2><p style="font-size:14px;color:var(--ink-muted);">Chỉnh sửa giá từng loại nhân ăn kèm theo nhóm.</p></div>
+          ${TOPPING_GROUPS.map(g => `
+            <div class="setting-card">
+              <span class="section-label">${g.category}</span>
+              <div class="two-col">${g.items.map(i => `<div class="price-box"><span>${i.name}</span><input class="tabular" value="${i.price}" /></div>`).join('')}</div>
+            </div>
+          `).join('')}
+        `;
+      }
+    }
+
+    renderOrders();
+    renderPos();
+    renderHistory();
+    renderSettingsDetail();
+  </script>
+</body>
+</html>
