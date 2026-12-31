@@ -24,7 +24,7 @@ export default function StaffSideNav() {
             Ngọc Mai
           </p>
           <p className="text-[10px] font-label uppercase tracking-widest text-on-surface-variant mt-1">
-            Bến Tre · Since 2015
+            Bến Tre · Since 2013
           </p>
         </Link>
       </div>

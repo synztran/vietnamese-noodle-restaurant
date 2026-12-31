@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option B v2 — Đèn Lồng &amp; Ngọc Bích | Hủ Tiếu Ngọc Mai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #140E0C;
+      --bg-panel: #1D1512;
+      --bg-elevated: #241A16;
+      --jade: #153528;
+      --jade-light: #1F4C3A;
+      --vermilion: #A61B1B;
+      --vermilion-dark: #740E0E;
+      --brass: #DCA950;
+      --brass-soft: rgba(220, 169, 80, 0.32);
+      --ivory: #F8F0E3;
+      --muted: #CBBBA4;
+      --line: rgba(220, 169, 80, 0.28);
+      --shadow-ambient: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      background-color: var(--bg);
+      color: var(--ivory);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(166, 27, 27, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 36%, rgba(217, 168, 78, 0.08), transparent 36%),
+        radial-gradient(circle at 78% 82%, rgba(21, 53, 40, 0.34), transparent 46%);
+    }
+
+    h1, h2, h3, .serif { font-family: "Noto Serif", Georgia, serif; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Chinese geometric lattice fretwork pattern */
+    .lattice-bg {
+      position: relative;
+      background-color: var(--jade);
+      background-image:
+        repeating-linear-gradient(0deg, rgba(220, 169, 80, 0.055) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(90deg, rgba(220, 169, 80, 0.055) 0 1px, transparent 1px 28px),
+        radial-gradient(circle at 18% 20%, rgba(220, 169, 80, 0.12), transparent 50%),
+        linear-gradient(155deg, #1A4232 0%, #0E241B 100%);
+    }
+
+    /* Subtle warm lantern ambient glow */
+    .lantern-glow {
+      position: relative;
+    }
+    .lantern-glow::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      top: -110px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(220, 169, 80, 0.16) 0%, rgba(166, 27, 27, 0.08) 42%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Brass double-line corner frame */
+    .brass-frame {
+      position: relative;
+      border: 1px solid var(--line);
+    }
+    .brass-frame::before,
+    .brass-frame::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--brass);
+      border-style: solid;
+      pointer-events: none;
+      opacity: 0.78;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .brass-frame::before { top: 6px; left: 6px; border-width: 1.5px 0 0 1.5px; }
+    .brass-frame::after { bottom: 6px; right: 6px; border-width: 0 1.5px 1.5px 0; }
+
+    /* Vertical wooden plaque (mộc bài) */
+    .moc-bai {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 3;
+      background: linear-gradient(180deg, rgba(116, 14, 14, 0.94), rgba(74, 9, 9, 0.96));
+      border: 1px solid rgba(220, 169, 80, 0.65);
+      box-shadow: inset 0 0 0 2px rgba(220, 169, 80, 0.18), 0 8px 18px rgba(0, 0, 0, 0.45);
+      padding: 8px 7px;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-family: "Noto Serif", serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--brass);
+      line-height: 1.1;
+    }
+
+    /* Mockup Switcher Bar */
+    .mockup-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 8, 7, 0.96);
+      backdrop-filter: blur(12px);
+      color: var(--ivory);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .mockup-bar .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .mockup-pill {
+      padding: 2px 8px;
+      border: 1px solid var(--brass);
+      color: var(--brass);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    .switcher {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px;
+    }
+    .switcher button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .switcher button.active {
+      background: var(--jade);
+      color: var(--ivory);
+      box-shadow: inset 0 0 0 1px rgba(220, 169, 80, 0.55);
+    }
+
+    /* Header */
+    .site-header {
+      background: rgba(20, 14, 12, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 0 20px;
+    }
+    .site-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ivory);
+      text-decoration: none;
+    }
+    .brand-seal {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(145deg, var(--vermilion), var(--vermilion-dark));
+      border: 1px solid rgba(220, 169, 80, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Noto Serif", serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ivory);
+      box-shadow: inset 0 0 0 2px rgba(220, 169, 80, 0.2);
+    }
+    .brand-name { font-family: "Noto Serif", serif; font-size: 19px; font-weight: 700; line-height: 1.1; }
+    .brand-sub { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); }
+    .nav-links { display: flex; gap: 6px; }
+    .nav-links button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links button.active {
+      color: var(--brass);
+      border-color: rgba(220, 169, 80, 0.45);
+      background: rgba(21, 53, 40, 0.55);
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    .btn-lantern {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--vermilion) 0%, var(--vermilion-dark) 100%);
+      color: var(--ivory);
+      border: 1px solid rgba(220, 169, 80, 0.62);
+      padding: 13px 28px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(166, 27, 27, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.25s ease, opacity 0.2s;
+    }
+    .btn-lantern:hover { opacity: 0.96; box-shadow: 0 14px 32px rgba(166, 27, 27, 0.48); }
+    .btn-lantern:active { transform: scale(0.97); }
+    .btn-brass-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 14, 12, 0.4);
+      color: var(--brass);
+      border: 1px solid var(--brass);
+      padding: 13px 28px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.18s;
+    }
+    .btn-brass-outline:hover { background: rgba(220, 169, 80, 0.14); }
+    .btn-brass-outline:active { transform: scale(0.97); }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ── HERO WITH KEN BURNS + STEAM SHIMMER ── */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url("../public/head-banner.png") center/cover no-repeat;
+      filter: saturate(0.96) contrast(1.08) brightness(0.66);
+      transform-origin: center center;
+      animation: kenburns 22s ease-in-out infinite alternate;
+    }
+    @keyframes kenburns {
+      0% { transform: scale(1.0) translate(0, 0); }
+      100% { transform: scale(1.09) translate(-1.2%, -1.2%); }
+    }
+    .hero-steam {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 40% 55% at 58% 68%, rgba(255, 240, 210, 0.11), transparent 70%),
+        radial-gradient(ellipse 35% 50% at 42% 72%, rgba(255, 232, 196, 0.08), transparent 68%);
+      animation: steamDrift 9s ease-in-out infinite alternate;
+    }
+    @keyframes steamDrift {
+      0% { transform: translateY(10px) scale(1); opacity: 0.45; }
+      100% { transform: translateY(-24px) scale(1.08); opacity: 0.9; }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 74% 30%, rgba(166, 27, 27, 0.22), transparent 46%),
+        linear-gradient(to top, rgba(20, 14, 12, 0.97) 0%, rgba(20, 14, 12, 0.5) 56%, rgba(21, 53, 40, 0.4) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 72px 28px 60px;
+      border-left: 1px solid rgba(220, 169, 80, 0.34);
+      border-right: 1px solid rgba(220, 169, 80, 0.34);
+    }
+    .hero-corner { position: absolute; width: 20px; height: 20px; border-color: var(--brass); border-style: solid; }
+    .c-tl { top: 24px; left: 20px; border-width: 2px 0 0 2px; }
+    .c-tr { top: 24px; right: 20px; border-width: 2px 2px 0 0; }
+    .c-bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+    .c-br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+    .hero-enter {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.24s; }
+    .delay-3 { animation-delay: 0.38s; }
+    @keyframes heroReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .hero-eyebrow .line { width: 44px; height: 1px; background: var(--brass); }
+    .hero-eyebrow span {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--brass);
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 5.5vw, 68px);
+      line-height: 1.12;
+      color: var(--ivory);
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { color: var(--brass); font-style: italic; display: inline-block; padding-bottom: 4px; }
+    .hero-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+    .hero-bottom p { max-width: 480px; color: var(--muted); font-size: 15px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Single slow marquee strip */
+    .marquee-wrap {
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      padding: 15px 0;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 44px;
+      animation: marqueeScroll 32s linear infinite;
+      font-family: "Noto Serif", serif;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .marquee-track span { white-space: nowrap; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Sections */
+    .section { padding: 84px 0; position: relative; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 36px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head h2 { font-size: clamp(28px, 3.6vw, 42px); color: var(--ivory); }
+    .section-head p { color: var(--muted); font-size: 14px; max-width: 440px; }
+
+    /* Signature dishes gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .dish-tile {
+      background: var(--bg-panel);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-ambient);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+    }
+    .dish-tile:hover {
+      transform: translateY(-6px);
+      border-color: rgba(220, 169, 80, 0.68);
+    }
+    .dish-tile .img-box {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      background: #120C0A;
+    }
+    .dish-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dish-tile:hover img { transform: scale(1.07); }
+    .dish-tile .img-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 14, 12, 0.7), transparent 45%);
+    }
+    .compare-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(21, 53, 40, 0.92);
+      border: 1px solid rgba(220, 169, 80, 0.6);
+      color: var(--brass);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 4px 8px;
+    }
+    .compare-badge.raw {
+      background: rgba(20, 14, 12, 0.85);
+      border-color: rgba(203, 187, 164, 0.4);
+      color: var(--muted);
+    }
+    .dish-tile .body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .dish-tile h3 { font-size: 21px; color: var(--brass); margin-bottom: 8px; }
+    .dish-tile p { font-size: 13px; color: var(--muted); flex: 1; }
+
+    /* Story split */
+    .story-split {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      overflow: hidden;
+      box-shadow: var(--shadow-ambient);
+    }
+    .story-split img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
+    .story-split .text {
+      padding: 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+    .story-split blockquote {
+      font-family: "Noto Serif", serif;
+      font-style: italic;
+      font-size: 25px;
+      color: var(--ivory);
+      line-height: 1.48;
+    }
+    .story-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(220, 169, 80, 0.28);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .story-meta strong { color: var(--brass); display: block; font-size: 22px; font-family: "Noto Serif", serif; }
+
+    /* Visit */
+    .visit-bar {
+      padding: 40px 44px;
+      background: var(--bg-panel);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .visit-bar h2 { color: var(--brass); font-size: 30px; margin-bottom: 8px; }
+    .visit-bar p { color: var(--muted); font-size: 14px; }
+
+    /* ── PAGE 2: INTERACTIVE QR ORDER ── */
+    .menu-page { padding: 36px 0 120px; }
+    .qr-strip {
+      background: linear-gradient(90deg, var(--vermilion-dark), var(--vermilion));
+      border: 1px solid rgba(220, 169, 80, 0.65);
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(116, 14, 14, 0.35);
+    }
+    .qr-badge {
+      padding: 6px 10px;
+      border: 1px solid var(--brass);
+      color: var(--brass);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #4ADE80;
+      margin-right: 6px;
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      50% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+    }
+
+    /* Sticky filter bar with sliding underline */
+    .filter-bar {
+      position: sticky;
+      top: 56px;
+      z-index: 40;
+      background: rgba(20, 14, 12, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      margin-bottom: 28px;
+      padding: 4px 4px 0;
+    }
+    .filter-tab {
+      position: relative;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 2px;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .filter-tab.active { color: var(--brass); }
+    .filter-tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--brass);
+      transform: scaleX(0);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .filter-tab.active::after { transform: scaleX(1); }
+
+    /* Live order ticket card */
+    .ticket-card {
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      display: none;
+      background: var(--bg-elevated);
+      border-left: 4px solid var(--brass);
+    }
+    .ticket-card.visible { display: block; animation: heroReveal 0.45s ease; }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+    .board-item {
+      display: grid;
+      grid-template-columns: 136px 1fr;
+      background: var(--bg-panel);
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .board-item:hover { border-color: rgba(220, 169, 80, 0.62); transform: translateY(-3px); }
+    .board-item img { width: 100%; height: 100%; min-height: 136px; object-fit: cover; }
+    .board-item .info {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .board-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .board-top h3 { font-size: 18px; color: var(--ivory); }
+    .board-top .price { color: var(--brass); font-weight: 700; font-size: 13px; white-space: nowrap; }
+    .board-item p { font-size: 12px; color: var(--muted); }
+    .add-btn {
+      align-self: flex-start;
+      background: var(--jade);
+      color: var(--ivory);
+      border: 1px solid rgba(220, 169, 80, 0.48);
+      padding: 8px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .add-btn:hover { background: var(--jade-light); }
+    .add-btn:active { transform: scale(0.96); }
+
+    .topping-panel {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .topping-panel h3 {
+      font-size: 19px;
+      color: var(--brass);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(220, 169, 80, 0.28);
+    }
+    .t-row { display: flex; align-items: baseline; gap: 10px; font-size: 13px; margin-bottom: 10px; }
+    .t-row .dots { flex: 1; border-bottom: 1px dotted rgba(220, 169, 80, 0.45); }
+    .t-row .p { color: var(--brass); font-weight: 700; font-size: 12px; white-space: nowrap; }
+
+    /* Modal Customizer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(8, 5, 4, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-panel);
+      border: 1px solid var(--brass);
+      padding: 24px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ivory);
+      padding: 7px 12px;
+      font-size: 12px;
+      transition: all 0.15s;
+    }
+    .chip.active { background: var(--vermilion); border-color: var(--brass); font-weight: 700; }
+
+    /* Floating Cart */
+    .cart-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 16px;
+      z-index: 90;
+      padding: 0 16px;
+      display: none;
+    }
+    .cart-bar.visible { display: block; }
+    .cart-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, var(--vermilion-dark), var(--vermilion));
+      border: 1px solid var(--brass);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    .cart-badge {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      background: var(--brass);
+      color: #140E0C;
+      font-weight: 700;
+      margin-right: 12px;
+    }
+    .bounce { animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes popBounce {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-grid, .story-split, .board-grid, .topping-panel { grid-template-columns: 1fr; }
+      .story-split .text { padding: 30px; }
+    }
+    @media (max-width: 520px) {
+      .board-item { grid-template-columns: 108px 1fr; }
+      .hero-content { padding: 54px 20px 44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg, .hero-steam, .marquee-track, .live-dot, .bounce { animation: none !important; }
+      .hero-enter, .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mockup-bar">
+    <div class="meta">
+      <span class="mockup-pill">Option B v2</span>
+      <span>Đèn Lồng &amp; Ngọc Bích · Động &amp; Ảnh Phối Lại</span>
+    </div>
+    <div class="switcher">
+      <button id="btn-home" class="active" onclick="showView('home')">Trang 1: Giới thiệu</button>
+      <button id="btn-menu" onclick="showView('menu')">Trang 2: Thực đơn (Xem tại bàn)</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="#top" class="brand" onclick="showView('home'); return false;">
+        <div class="brand-seal">玉梅</div>
+        <div>
+          <div class="brand-name">Hủ Tiếu Ngọc Mai</div>
+          <div class="brand-sub">Bến Tre · Từ 2015</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <button id="nav-home" class="active" onclick="showView('home')">Giới thiệu</button>
+        <button id="nav-menu" onclick="showView('menu')">Thực đơn</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══ PAGE 1 ══ -->
+  <main id="view-home" class="view active">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-steam"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-corner c-tl"></div>
+      <div class="hero-corner c-tr"></div>
+      <div class="hero-corner c-bl"></div>
+      <div class="hero-corner c-br"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow hero-enter">
+          <span class="line"></span>
+          <span>Bến Tre · Từ năm 2015</span>
+        </div>
+        <h1 class="hero-enter delay-1">Hương Vị <em>Người Hoa Xưa</em><br />Trong Từng Tô Nóng Hổi</h1>
+        <div class="hero-bottom hero-enter delay-2">
+          <p>Nồi nước lèo hầm xương ống đỏ lửa từ sáng sớm, giữ trọn nếp ẩm thực gia đình suốt hơn một thập kỷ.</p>
+          <div class="hero-btns">
+            <button class="btn-lantern" onclick="showView('menu')">Xem Thực Đơn</button>
+            <a class="btn-brass-outline" href="#gallery">Món Đặc Trưng</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Marquee Strip -->
+    <div class="marquee-wrap lattice-bg" aria-hidden="true">
+      <div class="marquee-track">
+        <span>玉梅 · Hủ Tiếu Xương Ống</span>
+        <span>✦</span>
+        <span>Sủi Cảo Gia Truyền</span>
+        <span>✦</span>
+        <span>Nước Lèo Hầm Xương</span>
+        <span>✦</span>
+        <span>Bến Tre Từ 2015</span>
+        <span>✦</span>
+        <span>玉梅 · Hủ Tiếu Xương Ống</span>
+        <span>✦</span>
+        <span>Sủi Cảo Gia Truyền</span>
+        <span>✦</span>
+        <span>Nước Lèo Hầm Xương</span>
+        <span>✦</span>
+        <span>Bến Tre Từ 2015</span>
+        <span>✦</span>
+      </div>
+    </div>
+
+    <section id="gallery" class="section lantern-glow">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Món Đặc Trưng</h2>
+          <p>So sánh trực tiếp ảnh đã phối lại theo phong cách Đèn Lồng &amp; Ngọc Bích (2 món đầu) với ảnh gốc (món thứ 3).</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="dish-tile brass-frame reveal">
+            <div class="img-box">
+              <span class="moc-bai">骨湯粿條</span>
+              <img src="preview_images/hutieu_editorial.jpg" alt="Hủ Tiếu Xương Ống (đã phối lại)" />
+              <div class="img-scrim"></div>
+              <span class="compare-badge">AI Restyled</span>
+            </div>
+            <div class="body">
+              <h3>Hủ Tiếu Xương Ống</h3>
+              <p>Khô hoặc nước lèo, đặt trong tô gốm ngọc bích dưới ánh đèn lồng ấm.</p>
+            </div>
+          </article>
+
+          <article class="dish-tile brass-frame reveal">
+            <div class="img-box">
+              <span class="moc-bai">祖傳水餃</span>
+              <img src="preview_images/sui_cao_editorial.jpg" alt="Sủi Cảo Gia Truyền (đã phối lại)" />
+              <div class="img-scrim"></div>
+              <span class="compare-badge">AI Restyled</span>
+            </div>
+            <div class="body">
+              <h3>Sủi Cảo Gia Truyền</h3>
+              <p>Vỏ mỏng dai nhẹ, nhân đầy đặn trong nước dùng trong vắt kiểu Hoa xưa.</p>
+            </div>
+          </article>
+
+          <article class="dish-tile brass-frame reveal">
+            <div class="img-box">
+              <span class="moc-bai">海鮮粿條</span>
+              <img src="../public/high_light/hu_tieu_hai_san.png" alt="Hủ Tiếu Hải Sản (ảnh gốc)" />
+              <div class="img-scrim"></div>
+              <span class="compare-badge raw">Ảnh gốc</span>
+            </div>
+            <div class="body">
+              <h3>Hủ Tiếu Hải Sản</h3>
+              <p>Tôm và mực tươi hòa quyện cùng nước dùng thanh ngọt mỗi buổi sáng.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="story-split brass-frame reveal">
+          <img src="../public/intro_image.png" alt="Hủ Tiếu Ngọc Mai" />
+          <div class="text lattice-bg">
+            <blockquote>“Đồ ăn ngon, nêm nếm vừa phải. Nói chung rất là xuất sắc. Chắc chắn sẽ ghé lại.”</blockquote>
+            <p style="font-size:12px;color:var(--brass);text-transform:uppercase;letter-spacing:0.18em;">Hoàng Minh · Thực khách từ 2016</p>
+            <div class="story-meta">
+              <div><strong>2015</strong>Năm mở cửa</div>
+              <div><strong>5.0★</strong>Đánh giá Google</div>
+              <div><strong>100%</strong>Khách hài lòng</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="visit-bar brass-frame reveal">
+          <div>
+            <h2>Ghé Thưởng Thức</h2>
+            <p><strong>Hẻm 56a2 Đồng Khởi</strong>, Phường Phú Tân, TP. Bến Tre</p>
+            <p style="color:var(--brass);margin-top:6px;">Thứ 2 - Thứ 6: 06:00 - 12:00 &nbsp;·&nbsp; Thứ 7 - CN: 06:00 - 11:00</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn-brass-outline" href="https://maps.app.goo.gl/jan7ifeKuPLhuKbt5" target="_blank" rel="noopener">Xem Đường Đi</a>
+            <button class="btn-lantern" onclick="showView('menu')">Xem Thực Đơn</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══ PAGE 2: READ-ONLY MENU ══ -->
+  <main id="view-menu" class="view menu-page" style="padding-bottom: 72px;">
+    <div class="container">
+      <div class="qr-strip">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <span class="qr-badge">THỰC ĐƠN</span>
+          <div>
+            <h2 style="font-size:20px;">Thực Đơn Tại Bàn</h2>
+            <p style="font-size:12px;color:rgba(248,240,227,0.88);">Quý khách vui lòng xem món và báo trực tiếp với nhân viên phục vụ.</p>
+          </div>
+        </div>
+        <span style="font-size:12px;color:#F8F0E3;font-weight:600;display:flex;align-items:center;">
+          <span class="live-dot"></span>Mở cửa · 06:00 - 12:00
+        </span>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-tab active" onclick="filterTab(this, 'all')">Tất cả</button>
+        <button class="filter-tab" onclick="filterTab(this, 'noodles')">Các loại sợi</button>
+        <button class="filter-tab" onclick="filterTab(this, 'toppings')">Món ăn kèm</button>
+      </div>
+
+      <div id="sec-noodles">
+        <h2 class="serif" style="font-size:28px;margin-bottom:18px;">Các Loại Sợi</h2>
+        <div class="board-grid">
+          <article class="board-item brass-frame">
+            <img src="preview_images/hutieu_editorial.jpg" alt="Hủ tiếu xương ống" />
+            <div class="info">
+              <div class="board-top"><h3>Hủ tiếu</h3><span class="price">40.000đ</span></div>
+              <p><strong>Thành phần:</strong> Sợi hủ tiếu gạo dai, nước lèo hầm xương ống, giá hẹ, xà lách, hành ngò và tỏi phi.</p>
+              <span style="font-size:11px;color:var(--brass);letter-spacing:0.1em;text-transform:uppercase;font-weight:600;">Phục vụ khô hoặc nước</span>
+            </div>
+          </article>
+          <article class="board-item brass-frame">
+            <img src="preview_images/sui_cao_editorial.jpg" alt="Sủi cảo gia truyền" />
+            <div class="info">
+              <div class="board-top"><h3>Sủi cảo</h3><span class="price">35.000đ</span></div>
+              <p><strong>Thành phần:</strong> Sủi cảo nhân tôm thịt thủ công, cải ngọt, nước dùng thanh ngọt kiểu Hoa và hành phi.</p>
+              <span style="font-size:11px;color:var(--brass);letter-spacing:0.1em;text-transform:uppercase;font-weight:600;">Công thức gia truyền</span>
+            </div>
+          </article>
+          <article class="board-item brass-frame">
+            <img src="../public/high_light/soi_banh_canh.jpg" alt="Bánh canh" />
+            <div class="info">
+              <div class="board-top"><h3>Bánh canh</h3><span class="price">35.000đ</span></div>
+              <p><strong>Thành phần:</strong> Sợi bánh canh bột lọc mềm mịn, nước lèo xương ống trong vắt, hành lá và tiêu xay.</p>
+              <span style="font-size:11px;color:var(--brass);letter-spacing:0.1em;text-transform:uppercase;font-weight:600;">Nóng hổi buổi sáng</span>
+            </div>
+          </article>
+          <article class="board-item brass-frame">
+            <img src="../public/high_light/mi_bot.jpg" alt="Mì bột" />
+            <div class="info">
+              <div class="board-top"><h3>Mì bột</h3><span class="price">40.000đ</span></div>
+              <p><strong>Thành phần:</strong> Sợi mì bột thủ công vàng ươm, nước dùng ngọt thanh, giá hẹ và tỏi phi thơm lừng.</p>
+              <span style="font-size:11px;color:var(--brass);letter-spacing:0.1em;text-transform:uppercase;font-weight:600;">Phục vụ khô hoặc nước</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div id="sec-toppings">
+        <h2 class="serif" style="font-size:28px;margin-bottom:18px;">Món Ăn Kèm (Topping)</h2>
+        <div class="topping-panel lattice-bg brass-frame">
+          <div>
+            <h3>Heo &amp; Gà</h3>
+            <div class="t-row"><span>Thịt gà xé</span><span class="dots"></span><span class="p">+15.000đ</span></div>
+            <div class="t-row"><span>Xương heo</span><span class="dots"></span><span class="p">+15.000đ</span></div>
+            <div class="t-row"><span>Đuôi heo</span><span class="dots"></span><span class="p">+20.000đ</span></div>
+            <div class="t-row"><span>Chả lụa</span><span class="dots"></span><span class="p">+10.000đ</span></div>
+          </div>
+          <div>
+            <h3>Hải sản &amp; Đặc biệt</h3>
+            <div class="t-row"><span>Tôm</span><span class="dots"></span><span class="p">+15.000đ</span></div>
+            <div class="t-row"><span>Mực</span><span class="dots"></span><span class="p">+15.000đ</span></div>
+            <div class="t-row"><span>Hoành thánh</span><span class="dots"></span><span class="p">+10.000đ</span></div>
+            <div class="t-row"><span>Trứng cút</span><span class="dots"></span><span class="p">+5.000đ</span></div>
+          </div>
+        </div>
+        <p style="margin-top:16px;font-size:13px;color:var(--muted);text-align:center;">
+          Quý khách có thể gọi thêm topping hoặc yêu cầu ít bánh, không giá, nước lèo riêng trực tiếp với nhân viên.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="lattice-bg">
+    <p class="serif" style="font-size:16px;color:var(--brass);margin-bottom:4px;">玉梅 · Hủ Tiếu Ngọc Mai</p>
+    <p style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(248,240,227,0.75);">Mockup Option B v2 — Đèn Lồng &amp; Ngọc Bích</p>
+  </footer>
+
+  <script>
+    function showView(view) {
+      document.getElementById("view-home").classList.toggle("active", view === "home");
+      document.getElementById("view-menu").classList.toggle("active", view === "menu");
+      document.getElementById("btn-home").classList.toggle("active", view === "home");
+      document.getElementById("btn-menu").classList.toggle("active", view === "menu");
+      document.getElementById("nav-home").classList.toggle("active", view === "home");
+      document.getElementById("nav-menu").classList.toggle("active", view === "menu");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Scroll reveal observer
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    // Sticky filter bar
+    function filterTab(btn, type) {
+      document.querySelectorAll(".filter-tab").forEach((t) => t.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("sec-noodles").style.display = (type === "all" || type === "noodles") ? "block" : "none";
+      document.getElementById("sec-toppings").style.display = (type === "all" || type === "toppings") ? "block" : "none";
+    }
+  </script>
+</body>
+</html>

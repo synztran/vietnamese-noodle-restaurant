@@ -211,13 +211,6 @@ export const MENU_TOPPINGS: ITopping[] = [
 		price: 0,
 		isAvailable: true,
 	},
-	{
-		id: "cha-lua",
-		name: "Chả lụa",
-		category: ToppingCategory.Pork,
-		price: 0,
-		isAvailable: true,
-	},
 	// {
 	// 	id: "hoanh-thanh",
 	// 	name: "Hoành thánh",
@@ -237,13 +230,6 @@ export const MENU_TOPPINGS: ITopping[] = [
 	{
 		id: "muc",
 		name: "Mực",
-		category: ToppingCategory.Seafood,
-		price: 0,
-		isAvailable: true,
-	},
-	{
-		id: "hai-san",
-		name: "Hải sản",
 		category: ToppingCategory.Seafood,
 		price: 0,
 		isAvailable: true,
@@ -292,13 +278,6 @@ export const MENU_TOPPINGS: ITopping[] = [
 	// 	price: 0,
 	// 	isAvailable: true,
 	// },
-	{
-		id: "thap-cam",
-		name: "Thập cẩm",
-		category: ToppingCategory.Special,
-		price: 0,
-		isAvailable: true,
-	},
 	{
 		id: "hoanh-thanh",
 		name: "Hoành thánh",
