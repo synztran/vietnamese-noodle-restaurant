@@ -1,5 +1,51 @@
 @import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
 
+/* ── Noto Serif local variable fonts ────────────────────────────────────── */
+@font-face {
+  font-family: "Noto Serif";
+  src: url("/fonts/NotoSerif/NotoSerif-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif";
+  src: url("/fonts/NotoSerif/NotoSerif-Italic-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ── Be Vietnam Pro local fonts ─────────────────────────────────────────── */
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/BeVietnamPro/BeVietnamPro-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/BeVietnamPro/BeVietnamPro-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/BeVietnamPro/BeVietnamPro-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/BeVietnamPro/BeVietnamPro-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ── Montserrat local fonts ─────────────────────────────────────────────── */
 @font-face {
   font-family: "Montserrat";
@@ -100,6 +146,8 @@
 @layer base {
   :root {
     --font-montserrat: "Montserrat", sans-serif;
+    --font-noto-serif: "Noto Serif", Georgia, serif;
+    --font-be-vietnam: "Be Vietnam Pro", system-ui, sans-serif;
   }
 
   html {
